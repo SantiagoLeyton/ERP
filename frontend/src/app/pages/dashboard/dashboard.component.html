@@ -1,0 +1,24 @@
+<h1>Panel</h1>
+<p class="muted">
+  Gestión de productos y predicción de inventario basada en reglas simples (sin modelos de ML reales).
+</p>
+<ul class="tiles">
+  <li>
+    <a routerLink="/products">Ver productos</a>
+    @if (auth.isAdmin()) {
+      — listado, edición de stock y eliminación
+    } @else {
+      — listado en solo lectura
+    }
+  </li>
+  @if (auth.isAdmin()) {
+    <li>
+      <a routerLink="/products/new">Crear producto</a>
+      — alta en inventario
+    </li>
+  }
+  <li>
+    <a routerLink="/predictions">Predicción de inventario</a>
+    — demanda mensual simulada y recomendación
+  </li>
+</ul>

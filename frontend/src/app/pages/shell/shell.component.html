@@ -1,0 +1,20 @@
+<div class="layout">
+  <header class="top">
+    <div class="brand">ERP · Inventario</div>
+    <nav class="nav">
+      <a routerLink="/dashboard" routerLinkActive="active">Inicio</a>
+      <a routerLink="/products" routerLinkActive="active">Productos</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/products/new" routerLinkActive="active">Nuevo producto</a>
+      }
+      <a routerLink="/predictions" routerLinkActive="active">Predicción</a>
+    </nav>
+    <div class="user">
+      <span>{{ auth.username() }} @if (auth.isAdmin()) { <span class="badge">admin</span> }</span>
+      <button type="button" class="link" (click)="logout()">Salir</button>
+    </div>
+  </header>
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

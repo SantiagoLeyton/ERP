@@ -1,0 +1,32 @@
+<h1>Nuevo producto</h1>
+<p class="muted"><a routerLink="/products" class="inline">Volver al listado</a></p>
+<div class="card wide">
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="n">Nombre</label>
+      <input id="n" formControlName="nombre" />
+    </div>
+    <div class="field">
+      <label for="c">Categoría</label>
+      <input id="c" formControlName="categoria" />
+    </div>
+    <div class="field">
+      <label for="s">Stock actual</label>
+      <input id="s" type="number" formControlName="stockActual" />
+    </div>
+    <div class="field">
+      <label for="m">Stock mínimo</label>
+      <input id="m" type="number" formControlName="stockMinimo" />
+    </div>
+    <div class="field">
+      <label for="p">Precio</label>
+      <input id="p" type="number" step="0.01" formControlName="precio" />
+    </div>
+    <button class="btn primary" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Guardando…' : 'Guardar' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,26 @@
+<h1>Actualizar stock</h1>
+<p class="muted"><a routerLink="/products" class="inline">Volver al listado</a></p>
+@if (loading()) {
+  <p class="muted">Cargando…</p>
+} @else if (error() && !product()) {
+  <div class="error">{{ error() }}</div>
+} @else if (product(); as p) {
+  <p>
+    <strong>{{ p.nombre }}</strong>
+    — {{ p.categoria }} · mínimo {{ p.stockMinimo }}
+  </p>
+  <div class="card wide">
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="s">Stock actual</label>
+        <input id="s" type="number" formControlName="stockActual" />
+      </div>
+      <button class="btn primary" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Guardando…' : 'Actualizar' }}
+      </button>
+    </form>
+  </div>
+}

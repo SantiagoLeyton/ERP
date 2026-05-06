@@ -1,0 +1,30 @@
+<div class="page">
+  <div class="card wide">
+    <h1>Crear cuenta</h1>
+    <p class="muted small">Las cuentas nuevas son de tipo <strong>usuario</strong> (solo consulta y predicciones).</p>
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="u">Usuario</label>
+        <input id="u" formControlName="username" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="e">Email</label>
+        <input id="e" type="email" formControlName="email" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="p">Contraseña</label>
+        <input id="p" type="password" formControlName="password" autocomplete="new-password" />
+      </div>
+      <button class="btn primary" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Creando…' : 'Registrarse' }}
+      </button>
+    </form>
+    <p class="muted foot">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login" class="inline">Iniciar sesión</a>
+    </p>
+  </div>
+</div>

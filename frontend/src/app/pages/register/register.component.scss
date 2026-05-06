@@ -1,0 +1,21 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.wide {
+  max-width: 440px;
+}
+
+.foot {
+  margin-top: 1rem;
+}
+
+.small {
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}

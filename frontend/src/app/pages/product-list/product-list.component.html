@@ -1,0 +1,50 @@
+<h1>Productos</h1>
+@if (auth.isAdmin()) {
+  <p class="muted">
+    <a routerLink="/products/new" class="inline">Crear producto</a>
+  </p>
+} @else {
+  <p class="muted">Solo lectura. Las altas, bajas y cambios de stock las realiza un administrador.</p>
+}
+@if (error()) {
+  <div class="error">{{ error() }}</div>
+}
+@if (loading()) {
+  <p class="muted">Cargando…</p>
+} @else if (!items().length) {
+  <p class="muted">No hay productos todavía.</p>
+} @else {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Stock</th>
+          <th>Mínimo</th>
+          <th>Precio</th>
+          @if (auth.isAdmin()) {
+            <th></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of items(); track p.id) {
+          <tr>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria }}</td>
+            <td>{{ p.stockActual }}</td>
+            <td>{{ p.stockMinimo }}</td>
+            <td>{{ p.precio | number: '1.2-2' }}</td>
+            @if (auth.isAdmin()) {
+              <td class="actions">
+                <a class="btn" [routerLink]="['/products', p.id, 'stock']">Stock</a>
+                <button type="button" class="btn danger" (click)="remove(p)">Eliminar</button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

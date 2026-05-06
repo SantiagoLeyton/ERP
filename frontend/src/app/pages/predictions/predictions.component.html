@@ -1,0 +1,77 @@
+<h1>Predicción de inventario</h1>
+<p class="muted">
+  Simulación: introduce una demanda promedio mensual estimada; el backend aplica reglas fijas (no ML).
+  <a routerLink="/products" class="inline">Productos</a>
+</p>
+@if (loading()) {
+  <p class="muted">Cargando…</p>
+} @else if (!products().length) {
+  <p class="muted">Crea al menos un producto para generar predicciones.</p>
+} @else {
+  <div class="card wide">
+    <h2>Generar predicción</h2>
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+    <form [formGroup]="form" (ngSubmit)="generate()">
+      <div class="field">
+        <label for="pid">Producto</label>
+        <select id="pid" formControlName="productId" (change)="onProductChange()">
+          @for (p of products(); track p.id) {
+            <option [ngValue]="p.id">{{ p.nombre }} (stock {{ p.stockActual }})</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="d">Demanda promedio mensual (unidades)</label>
+        <input id="d" type="number" step="0.0001" formControlName="demandaPromedioMensual" />
+      </div>
+      <button class="btn primary" type="submit" [disabled]="generating()">
+        {{ generating() ? 'Calculando…' : 'Generar predicción' }}
+      </button>
+    </form>
+    @if (latest(); as l) {
+      <div class="latest">
+        <h3>Última predicción (este producto)</h3>
+        <p><strong>Recomendación:</strong> {{ l.recomendacion }}</p>
+        <p class="muted">
+          Meses estimados de cobertura:
+          {{ l.mesesEstimados != null ? (l.mesesEstimados | number: '1.2-4') : '—' }}
+        </p>
+        <p class="muted">Registrada: {{ l.fechaPrediccion | date: 'short' }}</p>
+      </div>
+    }
+  </div>
+
+  <h2>Historial</h2>
+  @if (!predictions().length) {
+    <p class="muted">Aún no hay predicciones.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Producto</th>
+            <th>Demanda/mes</th>
+            <th>Stock</th>
+            <th>Meses</th>
+            <th>Recomendación</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of predictions(); track r.id) {
+            <tr>
+              <td>{{ r.fechaPrediccion | date: 'short' }}</td>
+              <td>{{ r.productoNombre }}</td>
+              <td>{{ r.demandaPromedioMensual | number: '1.2-4' }}</td>
+              <td>{{ r.stockActual }} / min {{ r.stockMinimo }}</td>
+              <td>{{ r.mesesEstimados != null ? (r.mesesEstimados | number: '1.2-2') : '—' }}</td>
+              <td>{{ r.recomendacion }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}
