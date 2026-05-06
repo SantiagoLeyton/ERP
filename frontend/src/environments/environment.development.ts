@@ -2,5 +2,5 @@
 // En EC2 suele ser :8080 según tu Security Group.
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8081'
+  apiUrl: 'http://3.138.184.142:8080'
 };
